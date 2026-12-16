@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+ name="LaporanAnggota" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+ <property name="com.jaspersoft.studio.data.defaultdataadapter" value=""/>
+ <queryString language="SQL"><![CDATA[SELECT id_anggota,nama_lengkap,jenis_kelamin,no_hp,email,tanggal_daftar,status FROM anggota ORDER BY id_anggota]]></queryString>
+ <field name="id_anggota" class="java.lang.String"/><field name="nama_lengkap" class="java.lang.String"/>
+ <field name="jenis_kelamin" class="java.lang.String"/><field name="no_hp" class="java.lang.String"/>
+ <field name="email" class="java.lang.String"/><field name="tanggal_daftar" class="java.sql.Date"/><field name="status" class="java.lang.String"/>
+ <title><band height="45"><staticText><reportElement x="0" y="5" width="802" height="30"/><textElement textAlignment="Center"><font size="18" isBold="true"/></textElement><text><![CDATA[LAPORAN DATA ANGGOTA PERPUSTAKAAN]]></text></staticText></band></title>
+ <columnHeader><band height="25">
+  <staticText><reportElement x="0" y="0" width="75" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[ID Anggota]]></text></staticText>
+  <staticText><reportElement x="75" y="0" width="170" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[Nama Lengkap]]></text></staticText>
+  <staticText><reportElement x="245" y="0" width="100" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[Jenis Kelamin]]></text></staticText>
+  <staticText><reportElement x="345" y="0" width="110" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[No. HP]]></text></staticText>
+  <staticText><reportElement x="455" y="0" width="150" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[Email]]></text></staticText>
+  <staticText><reportElement x="605" y="0" width="105" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[Tanggal Daftar]]></text></staticText>
+  <staticText><reportElement x="710" y="0" width="92" height="22" backcolor="#DDDDDD" mode="Opaque"/><text><![CDATA[Status]]></text></staticText>
+ </band></columnHeader>
+ <detail><band height="22">
+  <textField><reportElement x="0" y="0" width="75" height="20"/><textFieldExpression><![CDATA[$F{id_anggota}]]></textFieldExpression></textField>
+  <textField><reportElement x="75" y="0" width="170" height="20"/><textFieldExpression><![CDATA[$F{nama_lengkap}]]></textFieldExpression></textField>
+  <textField><reportElement x="245" y="0" width="100" height="20"/><textFieldExpression><![CDATA[$F{jenis_kelamin}]]></textFieldExpression></textField>
+  <textField><reportElement x="345" y="0" width="110" height="20"/><textFieldExpression><![CDATA[$F{no_hp}]]></textFieldExpression></textField>
+  <textField><reportElement x="455" y="0" width="150" height="20"/><textFieldExpression><![CDATA[$F{email}]]></textFieldExpression></textField>
+  <textField pattern="dd-MM-yyyy"><reportElement x="605" y="0" width="105" height="20"/><textFieldExpression><![CDATA[$F{tanggal_daftar}]]></textFieldExpression></textField>
+  <textField><reportElement x="710" y="0" width="92" height="20"/><textFieldExpression><![CDATA[$F{status}]]></textFieldExpression></textField>
+ </band></detail>
+</jasperReport>
